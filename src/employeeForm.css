@@ -1,0 +1,12 @@
+.Form_Details form {
+    display: flex;
+    flex-direction: column;
+}
+
+input{
+    max-width: fit-content;
+    align-items: center;
+}
+button{
+    max-width: fit-content;
+}
