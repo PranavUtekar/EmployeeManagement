@@ -16,6 +16,9 @@ function App() {
     Aadhaar_Number: '',
   })
 
+
+
+
   const employee_Details_Handler = (e)=>{
     setemployeeDetails((previousDetails)=>({
       ...previousDetails,
@@ -23,7 +26,27 @@ function App() {
     }))
   }
 
+
+
+
   const submittingData = ()=>{
+
+    const existingEmail = employees.some(
+      employee=>employee.Email === employeeDetails.Email
+    );
+
+    if (existingEmail) {
+      alert('Email already exists');
+      return;
+    }
+
+    const existingAadhaar = employees.some(
+      employee=>employee.Aadhaar_Number === employeeDetails.Aadhaar_Number
+    );
+    if (existingAadhaar) {
+      alert('Aahaar already exists');
+      return;
+    }
     
   setemployees(previous=> {
   const newEmployees = [...previous, employeeDetails];
@@ -31,8 +54,10 @@ function App() {
   localStorage.setItem("employees", JSON.stringify(newEmployees));
 
   return newEmployees;
-})
-}
+})}
+
+
+
   const[employees, setemployees]= useState(() => {
 
   const savedEmployees = localStorage.getItem("employees");
@@ -43,6 +68,9 @@ function App() {
 
   return [];
 })
+
+
+
 
 
   return (
