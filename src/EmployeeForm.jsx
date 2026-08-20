@@ -12,9 +12,9 @@ yesterday.setDate(yesterday.getDate() - 1);
 const DOB = yesterday.toISOString().split("T")[0];
 
 
-const tomorrow = new Date();
-tomorrow.setDate(tomorrow.getDate());
-const DOJ = tomorrow.toISOString().split("T")[0];
+const today = new Date();
+today.setDate(today.getDate());
+const DOJ = today.toISOString().split("T")[0];
     
     
 
